@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iranian-plate-glyph-gan"
+version = "0.1.0"
+description = "Class-conditional GAN for Iranian plate glyph research and OCR data augmentation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10.0",
+    "torch>=2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+plate-glyph-train = "plate_glyph_gan.train:main"
+plate-glyph-generate = "plate_glyph_gan.generate:main"
+plate-glyph-compose = "plate_glyph_gan.compose:main"
+plate-glyph-prepare = "plate_glyph_gan.prepare:main"
+plate-glyph-evaluate = "plate_glyph_gan.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
